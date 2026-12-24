@@ -105,6 +105,7 @@ All endpoints require authorization (a valid API key). The base path is `api/v1`
 | POST | `/recompileprocedures/{databaseName}` | Recompile stored procedures |
 | GET  | `/testconnection/{databaseName?}` | Test the database server connection |
 | POST | `/updatestatistics/{databaseName}` | Update database statistics |
+| POST | `/changedatabaserecoverymodel/{databaseName}/{databaseRecoveryModel}` | Change the database recovery model (`Full`, `BulkLogged`, `Simple`) |
 
 #### Projects / services — `api/v1/projects`
 
@@ -338,6 +339,7 @@ Result<TResult>  →  Ok / BadRequest<Error[]>
 | POST | `/recompileprocedures/{databaseName}` | შენახული პროცედურების რეკომპილაცია |
 | GET  | `/testconnection/{databaseName?}` | ბაზის სერვერთან კავშირის ტესტირება |
 | POST | `/updatestatistics/{databaseName}` | ბაზის სტატისტიკის განახლება |
+| POST | `/changedatabaserecoverymodel/{databaseName}/{databaseRecoveryModel}` | ბაზის recovery model-ის შეცვლა (`Full`, `BulkLogged`, `Simple`) |
 
 #### პროექტები / სერვისები — `api/v1/projects`
 

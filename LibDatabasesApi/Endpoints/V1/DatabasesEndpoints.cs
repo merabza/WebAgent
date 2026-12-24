@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
+using DatabaseTools.DbTools;
 using DatabaseTools.DbTools.Models;
 using LibDatabasesApi.CommandRequests;
 using LibDatabasesApi.Handlers;
@@ -42,6 +43,7 @@ public static class DatabasesEndpoints
         group.MapPut(DatabaseApiRoutes.Database.RestoreBackup, RestoreBackup);
         group.MapPost(DatabaseApiRoutes.Database.RecompileProcedures, RecompileProcedures);
         group.MapGet(DatabaseApiRoutes.Database.TestConnection, TestConnection);
+        group.MapPost(DatabaseApiRoutes.Database.ChangeDatabaseRecoveryModel, ChangeDatabaseRecoveryModel);
         group.MapPost(DatabaseApiRoutes.Database.UpdateStatistics, UpdateStatistics);
 
         debugLogger?.Information("{MethodName} Finished", nameof(UseDatabasesEndpoints));
@@ -248,6 +250,28 @@ public static class DatabasesEndpoints
         Result result = await handler.Handle(command, cancellationToken);
 
         await messagesDataManager.SendMessage(userName, $"{nameof(TestConnection)} finished", cancellationToken);
+        return result.Match<Results<Ok, BadRequest<Error[]>>>(() => TypedResults.Ok(),
+            failure => TypedResults.BadRequest(failure.Error.ToErrorArray()));
+    }
+
+    // POST api/database/changedatabaserecoverymodel/{databaseName}/{databaseRecoveryModel}
+    private static async Task<Results<Ok, BadRequest<Error[]>>> ChangeDatabaseRecoveryModel(
+        [FromRoute] string databaseName, [FromRoute] EDatabaseRecoveryModel databaseRecoveryModel,
+        ICurrentUserByApiKey currentUserByApiKey,
+        ICommandHandler<ChangeDatabaseRecoveryModelRequestCommand> handler,
+        IMessagesDataManager messagesDataManager, CancellationToken cancellationToken = default)
+    {
+        string userName = currentUserByApiKey.Name;
+        await messagesDataManager.SendMessage(userName, $"{nameof(ChangeDatabaseRecoveryModel)} started",
+            cancellationToken);
+        Debug.WriteLine(
+            $"Call {nameof(ChangeDatabaseRecoveryModelCommandHandler)} from {nameof(ChangeDatabaseRecoveryModel)}");
+
+        var command = ChangeDatabaseRecoveryModelRequestCommand.Create(databaseName, databaseRecoveryModel, userName);
+        Result result = await handler.Handle(command, cancellationToken);
+
+        await messagesDataManager.SendMessage(userName, $"{nameof(ChangeDatabaseRecoveryModel)} finished",
+            cancellationToken);
         return result.Match<Results<Ok, BadRequest<Error[]>>>(() => TypedResults.Ok(),
             failure => TypedResults.BadRequest(failure.Error.ToErrorArray()));
     }
