@@ -11,6 +11,7 @@ using SystemTools.Application.Abstractions;
 using SystemTools.SystemToolsShared.DependencyInjection;
 using WebAgentShared.LibProjectsApi;
 using WebAgentShared.LibProjectsApi.DependencyInjection;
+using WebSystemTools.ApiExceptionHandler.DependencyInjection;
 using WebSystemTools.ApiKeyIdentity.DependencyInjection;
 using WebSystemTools.SerilogLogger;
 using WebSystemTools.SignalRMessages.DependencyInjection;
@@ -123,6 +124,7 @@ try
     // ReSharper disable once using
     await using WebApplication app = builder.Build();
 
+    app.UseApiExceptionHandler(debugLogger);
     // ReSharper disable once RedundantArgumentDefaultValue
     app.UseSwaggerServices(debugLogger, versionCount);
     app.UseTestToolsApiEndpoints(debugLogger);
