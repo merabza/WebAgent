@@ -107,17 +107,6 @@ try
     //        LibDatabasesApi.AssemblyReference.Assembly))
     //    return 2;
 
-    //var mediatRSettings = builder.Configuration.GetSection("MediatRLicenseKey");
-
-    //var mediatRLicenseKey = mediatRSettings.Get<string>();
-
-    //builder.Services.AddMediatR(cfg =>
-    //{
-    //    cfg.LicenseKey = mediatRLicenseKey;
-    //    cfg.RegisterServicesFromAssembly(LibProjectsApi.AssemblyReference.Assembly);
-    //    cfg.RegisterServicesFromAssembly(LibDatabasesApi.AssemblyReference.Assembly);
-    //});
-
     //// FluentValidationInstaller
     //builder.Services.InstallValidation(LibProjectsApi.AssemblyReference.Assembly);
 

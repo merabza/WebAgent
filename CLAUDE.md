@@ -67,7 +67,7 @@ Minimal API endpoint  →  ICommand / IQuery  →  ICommandHandler / IQueryHandl
   onto an authorized `RouteGroupBuilder`. Each handler method: reads the caller from
   `ICurrentUserByApiKey`, emits start/finish progress via `IMessagesDataManager` (pushed to clients
   over **SignalR**), builds a command, calls the injected `ICommandHandler<…>` / `IQueryHandler<…>`
-  directly (no MediatR), and `Match`es the `Result` to `TypedResults.Ok` / `BadRequest<Error[]>`
+  directly, and `Match`es the `Result` to `TypedResults.Ok` / `BadRequest<Error[]>`
   (`result.Error.ToErrorArray()` — API clients parse the BadRequest body as an `Error[]` array).
 - **`Program.cs`** is the composition root. It wires Serilog, Swagger, API-key identity, SignalR, and
   the handler pipeline, then activates each feature's endpoints via its `Use…` extension
