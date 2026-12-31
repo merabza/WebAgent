@@ -126,7 +126,12 @@ public sealed class RestoreBackupCommandHandler : ICommandHandler<RestoreBackupC
         await messageLogger.LogInfoAndSendMessage("Create existing Database Backup", cancellationToken);
 
         var destinationBaseBackupRestorer = new BaseBackupRestoreTool(_logger, createBaseBackupParameters);
-        await destinationBaseBackupRestorer.CreateDatabaseBackup(cancellationToken);
+        //თუ არსებული ბაზის გადანახვა ვერ მოხერხდა, ბაზას არ ვეხებით
+        if (!await destinationBaseBackupRestorer.BackupBeforeRestore(cancellationToken))
+        {
+            return await messageLogger.LogErrorAndSendMessageFromError(DbApiErrors.BackupDoesNotCreated,
+                cancellationToken);
+        }
 
         FileManager? exchangeFileManager = createBaseBackupParameters.ExchangeFileManager;
 
